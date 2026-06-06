@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EchoEnglish - Session Report</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed-variant": "#004395",
+                        "on-primary-container": "#fefcff",
+                        "surface": "#f9f9ff",
+                        "inverse-surface": "#2e3038",
+                        "surface-tint": "#005ac2",
+                        "on-secondary-container": "#00714d",
+                        "on-tertiary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed-variant": "#723600",
+                        "on-surface": "#191b23",
+                        "secondary-container": "#6cf8bb",
+                        "secondary-fixed": "#6ffbbe",
+                        "surface-container-highest": "#e1e2ec",
+                        "on-tertiary-fixed": "#311400",
+                        "surface-dim": "#d8d9e3",
+                        "tertiary-fixed-dim": "#ffb786",
+                        "on-surface-variant": "#424754",
+                        "surface-container": "#ecedf7",
+                        "primary-fixed": "#d8e2ff",
+                        "inverse-on-surface": "#eff0fa",
+                        "on-secondary": "#ffffff",
+                        "outline": "#727785",
+                        "surface-container-low": "#f2f3fd",
+                        "surface-container-lowest": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "surface-variant": "#e1e2ec",
+                        "on-error": "#ffffff",
+                        "on-tertiary-container": "#fffbff",
+                        "secondary-fixed-dim": "#4edea3",
+                        "surface-container-high": "#e6e7f2",
+                        "on-secondary-fixed": "#002113",
+                        "surface-bright": "#f9f9ff",
+                        "on-primary-fixed": "#001a42",
+                        "primary": "#0058be",
+                        "tertiary-fixed": "#ffdcc6",
+                        "primary-fixed-dim": "#adc6ff",
+                        "primary-container": "#2170e4",
+                        "on-background": "#191b23",
+                        "on-primary": "#ffffff",
+                        "on-secondary-fixed-variant": "#005236",
+                        "tertiary-container": "#b75b00",
+                        "secondary": "#006c49",
+                        "inverse-primary": "#adc6ff",
+                        "tertiary": "#924700",
+                        "background": "#f9f9ff",
+                        "outline-variant": "#c2c6d6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-gap": "12px",
+                        "md": "16px",
+                        "sm": "8px",
+                        "base": "4px",
+                        "xl": "32px",
+                        "lg": "24px",
+                        "container-padding": "20px",
+                        "2xl": "48px",
+                        "xs": "4px"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Inter"],
+                        "headline-lg": ["Montserrat"],
+                        "button": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-xl": ["Montserrat"],
+                        "headline-md": ["Montserrat"],
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "button": ["16px", { "lineHeight": "20px", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-xl": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #f9f9ff;
+            font-family: 'Inter', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .score-circle {
+            background: conic-gradient(#0058be 306deg, #ecedf7 0deg);
+            position: relative;
+        }
+        .score-circle::before {
+            content: "";
+            position: absolute;
+            inset: 12px;
+            background: #ffffff;
+            border-radius: 50%;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .confetti {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background-color: #f59e0b;
+            border-radius: 50%;
+            animation: fall 3s linear infinite;
+        }
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="bg-background fixed top-0 left-0 w-full z-50 flex justify-between items-center w-full px-container-padding py-md">
+<div class="flex items-center gap-sm">
+<button class="hover:bg-surface-container-low transition-colors p-sm rounded-full active:opacity-80">
+<span class="material-symbols-outlined text-primary">close</span>
+</button>
+<h1 class="text-headline-md font-headline-md font-bold text-primary">Session Report</h1>
+</div>
+<div class="flex items-center gap-sm">
+<span class="text-label-md font-label-md bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full">7 🔥</span>
+</div>
+</header>
+<main class="mt-20 px-container-padding space-y-xl">
+<!-- Hero Section: Score -->
+<section class="flex flex-col items-center py-lg animate-in fade-in slide-in-from-bottom-4 duration-700">
+<div class="score-circle w-40 h-40 rounded-full flex items-center justify-center shadow-lg mb-md">
+<div class="relative z-10 flex flex-col items-center">
+<span class="font-headline-xl text-headline-xl text-primary leading-none">85</span>
+<span class="font-label-md text-label-md text-on-surface-variant">/ 100</span>
+</div>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface text-center">Great Progress, Alex!</h2>
+<p class="font-body-md text-body-md text-on-surface-variant text-center px-lg">You're improving faster than 78% of learners in your level.</p>
+</section>
+<!-- Bento Grid Sections -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<!-- Pronunciation Section -->
+<section class="bg-surface-container-lowest p-md rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.04)] border border-surface-variant">
+<div class="flex items-center justify-between mb-md">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary">record_voice_over</span>
+<h3 class="font-headline-md text-headline-md">Pronunciation</h3>
+</div>
+<span class="text-label-md font-label-md text-on-primary-fixed-variant bg-primary-fixed px-2 py-0.5 rounded">82%</span>
+</div>
+<div class="space-y-stack-gap">
+<!-- Word Card -->
+<div class="flex items-center justify-between p-sm bg-surface-container-low rounded-lg border border-transparent hover:border-primary-fixed transition-all cursor-pointer group">
+<div class="flex flex-col">
+<span class="font-body-lg text-body-lg font-semibold">Thorough</span>
+<span class="font-label-md text-label-md text-on-surface-variant">/ˈθʌr.ə/</span>
+</div>
+<div class="flex gap-xs">
+<button class="p-base rounded-full text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="volume_up">volume_up</span>
+</button>
+<div class="h-6 w-px bg-outline-variant mx-1"></div>
+<button class="p-base rounded-full text-primary bg-primary-container/10 group-active:scale-95 transition-all">
+<span class="material-symbols-outlined" data-icon="play_circle">play_circle</span>
+</button>
+</div>
+</div>
+<!-- Word Card 2 -->
+<div class="flex items-center justify-between p-sm bg-surface-container-low rounded-lg border border-transparent hover:border-primary-fixed transition-all cursor-pointer group">
+<div class="flex flex-col">
+<span class="font-body-lg text-body-lg font-semibold">Queue</span>
+<span class="font-label-md text-label-md text-on-surface-variant">/kjuː/</span>
+</div>
+<div class="flex gap-xs">
+<button class="p-base rounded-full text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="volume_up">volume_up</span>
+</button>
+<div class="h-6 w-px bg-outline-variant mx-1"></div>
+<button class="p-base rounded-full text-primary bg-primary-container/10 group-active:scale-95 transition-all">
+<span class="material-symbols-outlined" data-icon="play_circle">play_circle</span>
+</button>
+</div>
+</div>
+<!-- Word Card 3 -->
+<div class="flex items-center justify-between p-sm bg-surface-container-low rounded-lg border border-transparent hover:border-error transition-all cursor-pointer group">
+<div class="flex flex-col">
+<span class="font-body-lg text-body-lg font-semibold">Hierarchy</span>
+<span class="font-label-md text-label-md text-error">Check pronunciation</span>
+</div>
+<div class="flex gap-xs">
+<button class="p-base rounded-full text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="volume_up">volume_up</span>
+</button>
+<div class="h-6 w-px bg-outline-variant mx-1"></div>
+<button class="p-base rounded-full text-primary bg-primary-container/10 group-active:scale-95 transition-all">
+<span class="material-symbols-outlined" data-icon="play_circle">play_circle</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Grammar Section -->
+<section class="bg-surface-container-lowest p-md rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.04)] border border-surface-variant flex flex-col">
+<div class="flex items-center gap-sm mb-md">
+<span class="material-symbols-outlined text-tertiary">menu_book</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">Grammar Tips</h3>
+</div>
+<div class="bg-surface-container-low rounded-lg p-md space-y-sm flex-grow">
+<div class="space-y-xs">
+<span class="text-label-md font-label-md text-error block uppercase tracking-wider">You said</span>
+<p class="font-body-md text-body-md line-through text-on-surface-variant">"I has a book for the class."</p>
+</div>
+<div class="h-px bg-outline-variant w-full my-sm"></div>
+<div class="space-y-xs">
+<span class="text-label-md font-label-md text-secondary block uppercase tracking-wider">Better</span>
+<p class="font-body-md text-body-md font-semibold text-on-surface">"I <span class="text-primary underline">have</span> a book for the class."</p>
+</div>
+<div class="mt-md bg-white/50 p-sm rounded border border-surface-variant">
+<p class="font-body-sm text-body-sm text-on-surface-variant italic">
+                            Tip: For the first-person singular 'I', we always use 'have'. Use 'has' for third-person singular (he, she, it).
+                        </p>
+</div>
+</div>
+</section>
+<!-- Vocabulary Score & Progress -->
+<section class="bg-primary p-md rounded-xl shadow-lg md:col-span-2 relative overflow-hidden">
+<div class="absolute top-0 right-0 p-lg opacity-10">
+<span class="material-symbols-outlined text-[120px]" style="font-variation-settings: 'FILL' 1;">insights</span>
+</div>
+<div class="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-md">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-primary">Vocabulary Expansion</h3>
+<p class="font-body-sm text-body-sm text-on-primary/80">You've mastered 12 new business terms today.</p>
+</div>
+<div class="flex items-end gap-sm">
+<div class="flex flex-col items-center">
+<div class="w-8 bg-on-primary/20 rounded-t-sm h-12"></div>
+<span class="text-label-md text-on-primary/60 mt-1">Mon</span>
+</div>
+<div class="flex flex-col items-center">
+<div class="w-8 bg-on-primary/20 rounded-t-sm h-16"></div>
+<span class="text-label-md text-on-primary/60 mt-1">Tue</span>
+</div>
+<div class="flex flex-col items-center">
+<div class="w-8 bg-on-primary/40 rounded-t-sm h-24"></div>
+<span class="text-label-md text-on-primary/60 mt-1">Wed</span>
+</div>
+<div class="flex flex-col items-center">
+<div class="w-8 bg-secondary-container rounded-t-sm h-32 shadow-[0_0_15px_rgba(111,251,190,0.4)]"></div>
+<span class="text-label-md text-on-primary font-bold mt-1">Today</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Visual Milestone Card -->
+<section class="relative h-48 rounded-2xl overflow-hidden shadow-xl group">
+<img alt="People talking" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A candid, medium shot of a diverse group of three young professionals sitting in a bright, modern glass-walled coffee shop. They are engaged in an animated, friendly conversation, laughing and using hand gestures. The lighting is warm and natural, coming from large windows, with soft bokeh in the background showing lush indoor plants and sleek furniture. The color palette is airy and light, dominated by soft blues, whites, and wood tones, matching a premium, clean UI aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAuB0c0mjeAH3sKuuSEkRBFfRf04zFYc3OCcxQUJbnRFef074DVeeFXScM7qWuXH0_lbxALCwnWldizOasTDKGhI1oJ3TaOv8MSfxtQC28rTcnJYSHVqoxn75Ikv9fTpd39UqBAzy6ZPc534suOoICGhajLvvoOjcPnbB0YRTK-aYBjT8phQzo6wBeYWmC_sO9Qn0MWhqPLxWOeQIZY8fV824e90pfdjBAjSUPKPp0vJ8blQijthgoCGRkgDyDoh7NW6cMsYg1CQ-iR"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-md">
+<span class="text-label-md font-label-md text-secondary-fixed mb-1 uppercase tracking-widest">Next Milestone</span>
+<h4 class="font-headline-md text-headline-md text-white">Intermediate Conversation</h4>
+<p class="font-body-sm text-body-sm text-white/80">3 sessions left to unlock this badge</p>
+</div>
+</section>
+</main>
+<!-- Fixed Footer Actions -->
+<footer class="fixed bottom-0 left-0 w-full bg-surface-container-lowest/90 backdrop-blur-md px-container-padding py-md flex flex-col gap-sm border-t border-surface-variant md:flex-row md:justify-center">
+<button class="w-full md:w-48 py-4 px-lg bg-white border-2 border-primary text-primary font-button rounded-xl hover:bg-surface-container-low transition-all active:scale-95 flex items-center justify-center gap-sm">
+<span class="material-symbols-outlined">refresh</span>
+            Practice Again
+        </button>
+<button class="w-full md:w-48 py-4 px-lg bg-primary text-on-primary font-button rounded-xl shadow-lg hover:shadow-xl hover:opacity-90 transition-all active:scale-95 flex items-center justify-center gap-sm">
+            Finish
+            <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</footer>
+<!-- Atmosphere Micro-interaction (Confetti for high score) -->
+<div class="fixed inset-0 pointer-events-none z-[100] overflow-hidden" id="confetti-container"></div>
+<script>
+        // Simple confetti effect for celebration
+        const container = document.getElementById('confetti-container');
+        const colors = ['#0058be', '#f59e0b', '#10b981', '#6cf8bb'];
+        
+        function createConfetti() {
+            for (let i = 0; i < 30; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDelay = Math.random() * 2 + 's';
+                confetti.style.width = (Math.random() * 6 + 4) + 'px';
+                confetti.style.height = confetti.style.width;
+                container.appendChild(confetti);
+                
+                // Remove after animation
+                setTimeout(() => confetti.remove(), 4000);
+            }
+        }
+
+        // Trigger on load
+        window.onload = createConfetti;
+
+        // Interaction for play buttons
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const icon = this.querySelector('.material-symbols-outlined');
+                if (icon && icon.textContent === 'play_circle') {
+                    icon.textContent = 'pause_circle';
+                    setTimeout(() => {
+                        icon.textContent = 'play_circle';
+                    }, 2000);
+                }
+            });
+        });
+    </script>
+</body></html>

@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EchoEnglish Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed-variant": "#004395",
+                    "on-primary-container": "#fefcff",
+                    "surface": "#f9f9ff",
+                    "inverse-surface": "#2e3038",
+                    "surface-tint": "#005ac2",
+                    "on-secondary-container": "#00714d",
+                    "on-tertiary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "on-error-container": "#93000a",
+                    "on-tertiary-fixed-variant": "#723600",
+                    "on-surface": "#191b23",
+                    "secondary-container": "#6cf8bb",
+                    "secondary-fixed": "#6ffbbe",
+                    "surface-container-highest": "#e1e2ec",
+                    "on-tertiary-fixed": "#311400",
+                    "surface-dim": "#d8d9e3",
+                    "tertiary-fixed-dim": "#ffb786",
+                    "on-surface-variant": "#424754",
+                    "surface-container": "#ecedf7",
+                    "primary-fixed": "#d8e2ff",
+                    "inverse-on-surface": "#eff0fa",
+                    "on-secondary": "#ffffff",
+                    "outline": "#727785",
+                    "surface-container-low": "#f2f3fd",
+                    "surface-container-lowest": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "surface-variant": "#e1e2ec",
+                    "on-error": "#ffffff",
+                    "on-tertiary-container": "#fffbff",
+                    "secondary-fixed-dim": "#4edea3",
+                    "surface-container-high": "#e6e7f2",
+                    "on-secondary-fixed": "#002113",
+                    "surface-bright": "#f9f9ff",
+                    "on-primary-fixed": "#001a42",
+                    "primary": "#0058be",
+                    "tertiary-fixed": "#ffdcc6",
+                    "primary-fixed-dim": "#adc6ff",
+                    "primary-container": "#2170e4",
+                    "on-background": "#191b23",
+                    "on-primary": "#ffffff",
+                    "on-secondary-fixed-variant": "#005236",
+                    "tertiary-container": "#b75b00",
+                    "secondary": "#006c49",
+                    "inverse-primary": "#adc6ff",
+                    "tertiary": "#924700",
+                    "background": "#f9f9ff",
+                    "outline-variant": "#c2c6d6"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-gap": "12px",
+                    "md": "16px",
+                    "sm": "8px",
+                    "base": "4px",
+                    "xl": "32px",
+                    "lg": "24px",
+                    "container-padding": "20px",
+                    "2xl": "48px",
+                    "xs": "4px"
+            },
+            "fontFamily": {
+                    "body-sm": ["Inter"],
+                    "headline-lg": ["Montserrat"],
+                    "button": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-xl": ["Montserrat"],
+                    "headline-md": ["Montserrat"],
+                    "body-md": ["Inter"],
+                    "label-md": ["Inter"]
+            },
+            "fontSize": {
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "button": ["16px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-xl": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-md min-h-screen pb-32">
+<!-- TopAppBar -->
+<nav class="fixed top-0 z-50 w-full bg-background flex justify-between items-center px-container-padding py-md">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center overflow-hidden">
+<img alt="Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_odYrfEuPoOQp-Awz_OCFHAo2Tkx0DOJ_zoyVeZrO_RThZCI2FWxQE8wlyZ8gxsBurcvIQ-ndtYzre9TQy2-t95gQCWLvSICIRlVIC15b2n6vtw3q4xjdXF5g_W8eYLCUD1XEX2YECHZGfENAAbT_6-YrNT_h_VsrmBp3hqK6iHEVTUMZnbkyzw6i4g0E9Cn9_UJUljM9aQxn-zdXBSTRk9yc988o-qLrRBbMJHCdphC-6493ZPsFoF6yOwfXz4-QxQtIqdVn0k8Z"/>
+</div>
+<span class="text-headline-md font-headline-md font-bold text-primary">EchoEnglish</span>
+</div>
+<div class="flex items-center gap-xs bg-surface-container-low px-3 py-1.5 rounded-full shadow-sm hover:bg-surface-container transition-colors cursor-pointer group">
+<span class="text-label-md font-label-md text-primary">7 🔥</span>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="mt-20 px-container-padding space-y-xl">
+<!-- Hero Card -->
+<section class="relative overflow-hidden rounded-xl bg-primary shadow-lg p-lg">
+<div class="absolute -right-12 -top-12 w-48 h-48 bg-primary-container opacity-20 rounded-full blur-3xl"></div>
+<div class="relative z-10 space-y-md">
+<div class="space-y-xs">
+<p class="text-on-primary opacity-90 font-label-md text-label-md">DAILY BOOST</p>
+<h1 class="text-headline-lg font-headline-lg text-on-primary">Welcome back, Alex! Ready to talk?</h1>
+</div>
+<button class="bg-[#F59E0B] text-white px-lg py-md rounded-lg font-button text-button shadow-md active:scale-95 transition-transform flex items-center justify-center gap-sm w-full md:w-auto">
+<span>Start Practice</span>
+<span class="material-symbols-outlined text-[20px]">play_arrow</span>
+</button>
+</div>
+<div class="absolute bottom-0 right-0 w-32 h-32 opacity-20 transform translate-x-4 translate-y-4">
+<span class="material-symbols-outlined text-[120px] text-white">record_voice_over</span>
+</div>
+</section>
+<!-- Progress Section -->
+<section class="space-y-stack-gap">
+<div class="flex justify-between items-end">
+<h2 class="text-headline-md font-headline-md">Daily Goal</h2>
+<span class="text-label-md font-label-md text-primary">15/20 mins</span>
+</div>
+<div class="h-3 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary to-primary-container rounded-full w-[75%] transition-all duration-1000 ease-out"></div>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Just 5 more minutes to hit your streak!</p>
+</section>
+<!-- Recommended Scenarios -->
+<section class="space-y-md">
+<div class="flex justify-between items-center">
+<h2 class="text-headline-md font-headline-md">Recommended</h2>
+<button class="text-primary text-label-md font-label-md">View All</button>
+</div>
+<div class="flex gap-md overflow-x-auto hide-scrollbar -mx-container-padding px-container-padding pb-base">
+<!-- Scenario Card: Coffee Shop -->
+<div class="flex-none w-64 bg-surface-container-lowest rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.04)] border border-surface-container overflow-hidden group">
+<div class="h-32 bg-surface-container relative">
+<img alt="Coffee Shop" class="w-full h-full object-cover" data-alt="A warm and inviting modern coffee shop interior with soft sunlight streaming through large windows. The scene is clean and minimalist with light wood textures and a vibrant atmosphere that aligns with a high-end educational app's modern corporate aesthetic. Professional photography style with a shallow depth of field focusing on the counter." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqs8j6ZH3PA1NvSHCMpErBoDhAEZrrw-4Qkz_3vRjqZcSEK22Q_2lPeKHrb8Re4wjhV8Fv6P--pIFCGc9MamnrgpU-dyRHKf4bV74xtduZCD_21C6Vm65Ty6N1kpZS4ys17WnuyK3QLM8_4qPQ3jc3LKb5-4mKAGcjl2placPn4dhcFOVEqH6SZ6YkpBNqV55b6yVXVVJGqj0U3fdtD8OtaeCyhgtm0U0xGU9nbx0HmzNxmaCSroKJ6OpJK4zbguzAX_B3EYW0pICh"/>
+<div class="absolute inset-0 bg-black/10"></div>
+</div>
+<div class="p-md space-y-xs">
+<h3 class="font-headline-md text-body-md">Coffee Shop</h3>
+<p class="text-body-sm text-on-surface-variant">Ordering with confidence</p>
+<div class="flex items-center gap-xs pt-base">
+<span class="material-symbols-outlined text-[16px] text-secondary">trending_up</span>
+<span class="text-label-md text-secondary">Beginner</span>
+</div>
+</div>
+</div>
+<!-- Scenario Card: Job Interview -->
+<div class="flex-none w-64 bg-surface-container-lowest rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.04)] border border-surface-container overflow-hidden group">
+<div class="h-32 bg-surface-container relative">
+<img alt="Job Interview" class="w-full h-full object-cover" data-alt="A professional office setting with two people engaging in a friendly job interview. The lighting is bright and high-key, reflecting a corporate modern style with a friendly twist. The color palette is clean with neutral tones and soft blue accents, emphasizing focus, professionalism, and encouragement within a language learning context." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcyDjcv7ZxG0nznsih__QcrLMH1DwCPqiFn1Ps28sQCipwD29o6jb6Nz48jYWW3ZuTMO9kXKvKSJ3bRXc1H9_V9WqGChggc22I3Ni_-GUtupcbvIFcjGmKUkB0vdSIoOIPVJu9enFNz2QhTMlyWhR0THUsB3EkelZMWjQnShLwNGAHEN8PDvlqOh3rl_o8C663J-pWNITaWwBa3DsQJ4eAKWIt5z6NB4icbZN3ai9tcOzV5jJqHYnGUOT5AuiuwapbHOJwjJLY4uh4"/>
+<div class="absolute inset-0 bg-black/10"></div>
+</div>
+<div class="p-md space-y-xs">
+<h3 class="font-headline-md text-body-md">Job Interview</h3>
+<p class="text-body-sm text-on-surface-variant">Formal conversation practice</p>
+<div class="flex items-center gap-xs pt-base">
+<span class="material-symbols-outlined text-[16px] text-tertiary">trending_up</span>
+<span class="text-label-md text-tertiary">Advanced</span>
+</div>
+</div>
+</div>
+<!-- Scenario Card: Airport Check-in -->
+<div class="flex-none w-64 bg-surface-container-lowest rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.04)] border border-surface-container overflow-hidden group">
+<div class="h-32 bg-surface-container relative">
+<img alt="Airport Check-in" class="w-full h-full object-cover" data-alt="A bright and airy modern airport terminal with sleek architectural lines and soft ambient lighting. The atmosphere is vibrant and evokes a sense of travel and progress. The visual style is premium and breathable, consistent with a modern educational platform's focus on real-world practical language scenarios." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJU88vww3eiVgzDuPmXo4kugvl6em47aefPKGkfCCRooQZuUJW_wWAf3ptpUavaj3RmztbQ3W-GYGTYaK2xeR9f0KgC8uQKndDoyn8jyVbWcr2TA1_vZeagacaN2BJIeKZb__zkGeshDB9ejiaoHX3v-HywMGhepf-jLFKuC22EJrHHvb57tRwdzw8OXcX9IlYmnKbPfcAP81cj-plbc1uG-uW_INYfhzEMEJi-KbKqyKtk4WwSa9IJsVcJl1WDmnni6HfTflfpy67"/>
+<div class="absolute inset-0 bg-black/10"></div>
+</div>
+<div class="p-md space-y-xs">
+<h3 class="font-headline-md text-body-md">Airport Check-in</h3>
+<p class="text-body-sm text-on-surface-variant">Navigating travel hurdles</p>
+<div class="flex items-center gap-xs pt-base">
+<span class="material-symbols-outlined text-[16px] text-primary">trending_up</span>
+<span class="text-label-md text-primary">Intermediate</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Word of the Day Card -->
+<section class="bg-surface-container-low rounded-xl border border-outline-variant/30 p-lg relative overflow-hidden group hover:border-primary/30 transition-colors">
+<div class="flex justify-between items-start mb-md">
+<div>
+<span class="text-label-md font-label-md text-tertiary px-2 py-0.5 bg-tertiary-fixed rounded-full">WORD OF THE DAY</span>
+</div>
+<button class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-primary shadow-sm hover:scale-110 active:scale-95 transition-transform" onclick="this.querySelector('span').classList.add('animate-ping'); setTimeout(() =&gt; this.querySelector('span').classList.remove('animate-ping'), 500)">
+<span class="material-symbols-outlined">volume_up</span>
+</button>
+</div>
+<div class="space-y-sm">
+<h3 class="text-headline-xl font-headline-xl text-primary">Eloquent</h3>
+<p class="text-body-md font-medium text-on-surface italic">/ˈel.ə.kwənt/</p>
+<p class="text-body-md text-on-surface-variant leading-relaxed">
+                    Expressing yourself clearly and effectively in writing or speech.
+                </p>
+<div class="bg-white/50 p-md rounded-lg mt-md">
+<p class="text-body-sm font-label-md text-on-surface">Example:</p>
+<p class="text-body-sm text-on-surface-variant">"She made an <span class="text-primary font-semibold">eloquent</span> appeal for support."</p>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 bg-surface-container-lowest shadow-[0_-4px_12px_rgba(0,0,0,0.04)] rounded-t-xl flex justify-around items-center px-sm pb-8 pt-sm">
+<!-- Home (Active) -->
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 scale-95 duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="text-label-md font-label-md mt-0.5">Home</span>
+</a>
+<!-- Practice -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined">record_voice_over</span>
+<span class="text-label-md font-label-md mt-0.5">Practice</span>
+</a>
+<!-- Scenarios -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined">theater_comedy</span>
+<span class="text-label-md font-label-md mt-0.5">Scenarios</span>
+</a>
+<!-- Library -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="text-label-md font-label-md mt-0.5">Library</span>
+</a>
+<!-- Profile -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-label-md font-label-md mt-0.5">Profile</span>
+</a>
+</nav>
+<script>
+        // Simple micro-interaction for cards
+        document.querySelectorAll('section').forEach(section => {
+            section.addEventListener('touchstart', () => {
+                section.style.opacity = '0.9';
+            });
+            section.addEventListener('touchend', () => {
+                section.style.opacity = '1';
+            });
+        });
+    </script>
+</body></html>

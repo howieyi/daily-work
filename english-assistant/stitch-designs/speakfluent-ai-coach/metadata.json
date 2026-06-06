@@ -1,0 +1,78 @@
+{
+  "project": {
+    "id": "14618605287956957948",
+    "name": "projects/14618605287956957948",
+    "title": "SpeakFluent AI Coach",
+    "origin": "STITCH",
+    "deviceType": "MOBILE",
+    "projectType": "TEXT_TO_UI_PRO",
+    "exportedAt": "2026-06-07",
+    "source": "mcp__ai_english_study"
+  },
+  "designSystem": {
+    "name": "EchoEnglish Design System",
+    "colorMode": "LIGHT",
+    "primary": "#0058be",
+    "secondary": "#006c49",
+    "background": "#f9f9ff",
+    "headlineFont": "Montserrat",
+    "bodyFont": "Inter",
+    "style": "vibrant, encouraging, intelligent mobile language-learning UI"
+  },
+  "screens": [
+    {
+      "id": "f24bbc2dad364ad48debf89501e9ab23",
+      "title": "首页 - Dashboard",
+      "deviceType": "MOBILE",
+      "width": 816,
+      "height": 2416,
+      "html": "screens/dashboard.html",
+      "screenshot": "screenshots/dashboard.png"
+    },
+    {
+      "id": "c376c46baeaf41e1a4e4598df1939f21",
+      "title": "AI 口语陪练 - AI Tutor",
+      "deviceType": "MOBILE",
+      "width": 780,
+      "height": 1840,
+      "html": "screens/ai-tutor.html",
+      "screenshot": "screenshots/ai-tutor.png"
+    },
+    {
+      "id": "89bc69788f2c4f6eabeb2ab0266195fd",
+      "title": "场景训练 - Scenarios",
+      "deviceType": "MOBILE",
+      "width": 816,
+      "height": 2296,
+      "html": "screens/scenarios.html",
+      "screenshot": "screenshots/scenarios.png"
+    },
+    {
+      "id": "05164d1df2ab4106826a9e3216d2088d",
+      "title": "场景详情 - Scenario Detail",
+      "deviceType": "MOBILE",
+      "width": 816,
+      "height": 2392,
+      "html": "screens/scenario-detail.html",
+      "screenshot": "screenshots/scenario-detail.png"
+    },
+    {
+      "id": "65ad3cc9703847c6a159116ee0a5d5ef",
+      "title": "单词与短语 - Library",
+      "deviceType": "MOBILE",
+      "width": 880,
+      "height": 1922,
+      "html": "screens/library.html",
+      "screenshot": "screenshots/library.png"
+    },
+    {
+      "id": "54c39aec19f54760a9c86269777f3be5",
+      "title": "纠错与反馈 - Report",
+      "deviceType": "MOBILE",
+      "width": 780,
+      "height": 3258,
+      "html": "screens/report.html",
+      "screenshot": "screenshots/report.png"
+    }
+  ]
+}

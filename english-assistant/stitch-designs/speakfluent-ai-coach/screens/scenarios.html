@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EchoEnglish - Scenario Training</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Montserrat:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed-variant": "#004395",
+                    "on-primary-container": "#fefcff",
+                    "surface": "#f9f9ff",
+                    "inverse-surface": "#2e3038",
+                    "surface-tint": "#005ac2",
+                    "on-secondary-container": "#00714d",
+                    "on-tertiary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "on-error-container": "#93000a",
+                    "on-tertiary-fixed-variant": "#723600",
+                    "on-surface": "#191b23",
+                    "secondary-container": "#6cf8bb",
+                    "secondary-fixed": "#6ffbbe",
+                    "surface-container-highest": "#e1e2ec",
+                    "on-tertiary-fixed": "#311400",
+                    "surface-dim": "#d8d9e3",
+                    "tertiary-fixed-dim": "#ffb786",
+                    "on-surface-variant": "#424754",
+                    "surface-container": "#ecedf7",
+                    "primary-fixed": "#d8e2ff",
+                    "inverse-on-surface": "#eff0fa",
+                    "on-secondary": "#ffffff",
+                    "outline": "#727785",
+                    "surface-container-low": "#f2f3fd",
+                    "surface-container-lowest": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "surface-variant": "#e1e2ec",
+                    "on-error": "#ffffff",
+                    "on-tertiary-container": "#fffbff",
+                    "secondary-fixed-dim": "#4edea3",
+                    "surface-container-high": "#e6e7f2",
+                    "on-secondary-fixed": "#002113",
+                    "surface-bright": "#f9f9ff",
+                    "on-primary-fixed": "#001a42",
+                    "primary": "#0058be",
+                    "tertiary-fixed": "#ffdcc6",
+                    "primary-fixed-dim": "#adc6ff",
+                    "primary-container": "#2170e4",
+                    "on-background": "#191b23",
+                    "on-primary": "#ffffff",
+                    "on-secondary-fixed-variant": "#005236",
+                    "tertiary-container": "#b75b00",
+                    "secondary": "#006c49",
+                    "inverse-primary": "#adc6ff",
+                    "tertiary": "#924700",
+                    "background": "#f9f9ff",
+                    "outline-variant": "#c2c6d6"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-gap": "12px",
+                    "md": "16px",
+                    "sm": "8px",
+                    "base": "4px",
+                    "xl": "32px",
+                    "lg": "24px",
+                    "container-padding": "20px",
+                    "2xl": "48px",
+                    "xs": "4px"
+            },
+            "fontFamily": {
+                    "body-sm": ["Inter"],
+                    "headline-lg": ["Montserrat"],
+                    "button": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-xl": ["Montserrat"],
+                    "headline-md": ["Montserrat"],
+                    "body-md": ["Inter"],
+                    "label-md": ["Inter"]
+            },
+            "fontSize": {
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "button": ["16px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-xl": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(8px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-50 bg-background/95 backdrop-blur-md flex justify-between items-center w-full px-container-padding py-md">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-primary-container overflow-hidden">
+<img alt="User" class="w-full h-full object-cover" data-alt="A professional studio headshot of a friendly young man with a warm smile, wearing a casual navy blue shirt. The background is a soft, out-of-focus modern office interior with warm wooden textures and bright natural window light. The lighting is flattering and high-key, reflecting a vibrant and intelligent corporate modern brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7_eEbFQHfNrUgOXzxVqtXqLYoVbeud7k3vr4fGmZwGe7aEuY2qOtLOrQxRyAuDdbSI_8kxPq6_4tyHewxilMkO2m3IudCZ2KQwXtcKgsfx7y5iCgnalFJcQTbS4n3FHiTljvjTaL7ISRjoScgsSmVHbA2XZ7MbhIvJ2PX2f6vww8KfCYQdEqPI1LaooEDEU4p9EUZYs-NYiMfwxEFdtCXec_9NHXAuaL96-5v6__JVYJGp4FcLIveKJOMucbTJIRO-2WdHCsAbsO4"/>
+</div>
+<h1 class="text-headline-md font-headline-md font-bold text-primary">EchoEnglish</h1>
+</div>
+<div class="flex items-center gap-sm">
+<span class="text-label-md font-label-md text-primary bg-primary-fixed px-3 py-1 rounded-full">7 🔥</span>
+</div>
+</header>
+<!-- Content Canvas -->
+<main class="px-container-padding space-y-xl mt-base">
+<!-- Search Section -->
+<section class="space-y-md">
+<div class="relative group">
+<div class="absolute inset-y-0 left-4 flex items-center pointer-events-none text-outline">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="w-full pl-12 pr-4 py-4 bg-surface-container-low border-none rounded-xl text-body-md focus:ring-2 focus:ring-primary transition-all shadow-sm" placeholder="Find a scenario..." type="text"/>
+</div>
+</section>
+<!-- Categories Chips -->
+<section class="relative">
+<div class="flex gap-sm overflow-x-auto no-scrollbar pb-xs">
+<button class="flex-shrink-0 px-6 py-2 rounded-full bg-primary text-on-primary font-button text-button transition-transform active:scale-95 shadow-md">All</button>
+<button class="flex-shrink-0 px-6 py-2 rounded-full bg-surface-container-high text-on-surface-variant font-button text-button hover:bg-surface-container-highest transition-colors">Travel</button>
+<button class="flex-shrink-0 px-6 py-2 rounded-full bg-surface-container-high text-on-surface-variant font-button text-button hover:bg-surface-container-highest transition-colors">Business</button>
+<button class="flex-shrink-0 px-6 py-2 rounded-full bg-surface-container-high text-on-surface-variant font-button text-button hover:bg-surface-container-highest transition-colors">Social</button>
+<button class="flex-shrink-0 px-6 py-2 rounded-full bg-surface-container-high text-on-surface-variant font-button text-button hover:bg-surface-container-highest transition-colors">Academic</button>
+</div>
+</section>
+<!-- Scenarios Grid -->
+<section class="grid grid-cols-1 gap-lg">
+<!-- Scenario Card 1 (Active/Unlocked) -->
+<div class="group relative h-64 rounded-xl overflow-hidden shadow-[0_4px_12px_rgba(0,0,0,0.04)] hover:shadow-lg transition-all border-2 border-transparent hover:border-primary cursor-pointer">
+<img alt="Ordering Pizza" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A warm and inviting interior of a classic Italian pizzeria. A fresh, steaming pepperoni pizza sits on a rustic wooden table in the foreground. In the soft-focus background, a friendly chef is preparing dough. The scene is bathed in golden hour sunlight, creating a vibrant, encouraging, and appetizing mood consistent with a friendly educational UI." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhItFRyjx8jaVobErdSOyC-qRqlDcKPo3DAE6vg2hyX96Dnwqbkm1772OH2Qb9Otk_js8NLA_HcuoU-9V3vfJy8n0MucQiftYRtKTxW_LtlGKcBJxcssb-a4_GjduWrPVzcC5Z7LXrMByPdyCk3AHla4i1mR8xF8dSFSgrqjD_pkQwrVPxinIV2OrbIAsZIDt3eYC2VaJmcKr-D31X5GRApXfNjlVNby-ZiCo5xWVPafAeXAAkO8YXq8oMrnD7wghym4Ew4skIjMj5"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+<div class="absolute top-4 left-4 flex gap-2">
+<span class="px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container text-label-md font-label-md flex items-center gap-1">
+<span class="material-symbols-outlined !text-[14px]">lock_open</span> Unlocked
+                    </span>
+<span class="px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-white text-label-md font-label-md">A1 Beginner</span>
+</div>
+<div class="absolute bottom-4 left-4 right-4 text-white">
+<h3 class="text-headline-md font-headline-md mb-1">Ordering Pizza</h3>
+<div class="flex items-center gap-3 text-white/80">
+<span class="flex items-center gap-1 text-label-md font-label-md">
+<span class="material-symbols-outlined !text-[16px]">schedule</span> 5 mins
+                        </span>
+<span class="flex items-center gap-1 text-label-md font-label-md">
+<span class="material-symbols-outlined !text-[16px]">chat</span> 12 turns
+                        </span>
+</div>
+</div>
+</div>
+<!-- Scenario Card 2 (Active/Unlocked) -->
+<div class="group relative h-64 rounded-xl overflow-hidden shadow-[0_4px_12px_rgba(0,0,0,0.04)] hover:shadow-lg transition-all border-2 border-transparent hover:border-primary cursor-pointer">
+<img alt="At the Airport" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A bright, modern airport terminal lounge with large floor-to-ceiling windows showing a clear blue sky and an airplane on the tarmac. The interior is minimalist with sleek white furniture and soft ambient lighting. The atmosphere is spacious, breathable, and premium, representing a travel-themed learning scenario with high visual quality." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCweEB7Rr4QMIoRyLVKK5nJ-kqfQjtPqWNfuzGmeVG7LNR6Xmg2XXk1YQBBbJsV9hto5KUR16nYyGBgnfyepjP-7oJQ0MR-2y2B3KxAGoTFIiox2ymylEKED3DkgXPICZzuxvAEzAUwSGketG2A4IrTg2sduVIahdVddJQTiNQOvlZ2vjwIvdPSDcOdigEUFKenm4aMOODxAh0bLIg7l2u4FLvXReOM4V1n1NIyu0bNSSXzXdFXyJ4LmLqlsZN6lHjWDjWQPY1OiYXI"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+<div class="absolute top-4 left-4 flex gap-2">
+<span class="px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container text-label-md font-label-md flex items-center gap-1">
+<span class="material-symbols-outlined !text-[14px]">lock_open</span> Unlocked
+                    </span>
+<span class="px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-white text-label-md font-label-md">B1 Intermediate</span>
+</div>
+<div class="absolute bottom-4 left-4 right-4 text-white">
+<h3 class="text-headline-md font-headline-md mb-1">Check-in Assistance</h3>
+<div class="flex items-center gap-3 text-white/80">
+<span class="flex items-center gap-1 text-label-md font-label-md">
+<span class="material-symbols-outlined !text-[16px]">schedule</span> 8 mins
+                        </span>
+<span class="flex items-center gap-1 text-label-md font-label-md">
+<span class="material-symbols-outlined !text-[16px]">chat</span> 20 turns
+                        </span>
+</div>
+</div>
+</div>
+<!-- Scenario Card 3 (Locked) -->
+<div class="group relative h-64 rounded-xl overflow-hidden shadow-[0_4px_12px_rgba(0,0,0,0.04)] opacity-75 grayscale-[0.5]">
+<img alt="Boardroom Meeting" class="absolute inset-0 w-full h-full object-cover" data-alt="A sleek, high-end corporate boardroom with a large glass table and ergonomic black chairs. A digital screen on the wall displays professional charts and graphs in shades of blue and gray. The lighting is cool and sophisticated, creating an intelligent and professional business environment. The scene is slightly dimmed to indicate a locked or advanced state." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCyQfR_iI28CFfCSIlxwDYTD4cnftHsXt4w2UAwqnk0IxOSGyGGEDwfuUVYmq3KN5_H-uyE3UM0yivQkM20PQYxSoLIyOEfKC5sxqY8wp-NoRXzrX3XC2S07dLrxWlEBDHta2CtFerHIOQkDMaqchlKXmzQvwlgvT8AJF_3Hu3lz8qmfKFWsNrbRQW2gLraPisQkCsSDWX2T2GMGTc2gvH1xut0HEXusGY0Ux7GsWLXYhj3kxSfK-eQ-4ElFKBhus5rbBEAvfIf9ytY"/>
+<div class="absolute inset-0 bg-black/40 flex items-center justify-center">
+<div class="bg-white/90 backdrop-blur-sm p-4 rounded-full">
+<span class="material-symbols-outlined text-primary !text-4xl">lock</span>
+</div>
+</div>
+<div class="absolute top-4 left-4 flex gap-2">
+<span class="px-3 py-1 rounded-full bg-surface-container-highest text-on-surface-variant text-label-md font-label-md">
+                        Locked
+                    </span>
+<span class="px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-white text-label-md font-label-md">C1 Advanced</span>
+</div>
+<div class="absolute bottom-4 left-4 right-4 text-white">
+<h3 class="text-headline-md font-headline-md mb-1">Salary Negotiation</h3>
+<p class="text-label-md text-white/60">Unlock at level 15</p>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-sm pb-md pt-sm bg-surface-container-lowest dark:bg-inverse-surface shadow-lg rounded-t-xl">
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-1 hover:text-primary transition-all">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="text-label-md font-label-md mt-1">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-1 hover:text-primary transition-all">
+<span class="material-symbols-outlined" data-icon="record_voice_over">record_voice_over</span>
+<span class="text-label-md font-label-md mt-1">Practice</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-full px-4 py-1 scale-95 transition-all">
+<span class="material-symbols-outlined" data-icon="theater_comedy">theater_comedy</span>
+<span class="text-label-md font-label-md mt-1">Scenarios</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-1 hover:text-primary transition-all">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+<span class="text-label-md font-label-md mt-1">Library</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-1 hover:text-primary transition-all">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="text-label-md font-label-md mt-1">Profile</span>
+</button>
+</nav>
+<script>
+        // Micro-interaction for category chips
+        document.querySelectorAll('section:nth-of-type(2) button').forEach(button => {
+            button.addEventListener('click', function() {
+                document.querySelectorAll('section:nth-of-type(2) button').forEach(b => {
+                    b.classList.remove('bg-primary', 'text-on-primary', 'shadow-md');
+                    b.classList.add('bg-surface-container-high', 'text-on-surface-variant');
+                });
+                this.classList.remove('bg-surface-container-high', 'text-on-surface-variant');
+                this.classList.add('bg-primary', 'text-on-primary', 'shadow-md');
+            });
+        });
+
+        // Simple parallax effect on scenario cards
+        window.addEventListener('scroll', () => {
+            const cards = document.querySelectorAll('.group.relative.h-64 img');
+            cards.forEach(img => {
+                const rect = img.parentElement.getBoundingClientRect();
+                if (rect.top < window.innerHeight && rect.bottom > 0) {
+                    const shift = (rect.top / window.innerHeight) * 20;
+                    img.style.transform = `scale(1.1) translateY(${shift}px)`;
+                }
+            });
+        });
+    </script>
+</body></html>

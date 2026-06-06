@@ -1,0 +1,55 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Montserrat", sans-serif;
+  
+  --color-brand-bg: #f9f9ff;
+  --color-brand-surface: #ffffff;
+  --color-brand-orange: #f59e0b;
+  --color-brand-blue: #0058be;
+  --color-brand-blue-container: #2170e4;
+  --color-brand-mint: #6cf8bb;
+  --color-brand-mint-deep: #006c49;
+  
+  --shadow-diffused: 0 4px 12px rgba(0, 0, 0, 0.04);
+  --shadow-interactive: 0 8px 16px rgba(0, 0, 0, 0.06);
+  --shadow-orange-glow: 0 12px 24px rgba(245, 158, 11, 0.3);
+}
+
+.waveform-bar {
+  animation: wave 1.2s ease-in-out infinite;
+}
+
+@keyframes wave {
+  0%, 100% { height: 16px; }
+  50% { height: 56px; }
+}
+
+.ai-glow {
+  box-shadow: 0 0 40px rgba(33, 112, 228, 0.15);
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-brand-bg);
+  color: #191b23;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  display: inline-block;
+  vertical-align: middle;
+}

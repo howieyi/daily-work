@@ -1,0 +1,6 @@
+{
+  "name": "EchoEnglish",
+  "description": "An interactive AI English learning application with personalized tutors, real-time feedback, scenario-based speaking practices, and a customizable word bank.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
